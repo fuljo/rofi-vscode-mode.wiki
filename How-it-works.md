@@ -2,7 +2,8 @@ Here I will give some introspection on how VSCode stores recent items and how th
 
 ## Recently opened items
 
-VSCode stores its state in a local database inside its config directory: `~/.config/Code/User/globalStorage/state.vscdb`.
+VS Code 1.118 and newer store the recent folders/files list in application shared storage so it can be shared with the VS Code Agents app. On Linux, stable VS Code uses `~/.vscode-shared/sharedStorage/state.vscdb` for that shared database.
+Older VS Code versions use `~/.config/Code/User/globalStorage/state.vscdb` instead.
 
 It contains a single table (ItemTable), where each row is a JSON key-value pair. Key `history.recentlyOpenedPathsList` contains a list of recently opened entries. By taking a look at the [source code](https://github.com/microsoft/vscode/blob/f56598fc18381732d999390153da6b2f3f3985e3/src/vs/platform/workspaces/common/workspaces.ts#L46) we can see that there are three types of entries:
 - `IRecentWorkspace` &ndash; [Multi-root workspaces](https://code.visualstudio.com/docs/editor/workspaces#_multiroot-workspaces) with an associaced `.code-workspace` file,
